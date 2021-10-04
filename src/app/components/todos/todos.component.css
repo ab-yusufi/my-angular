@@ -1,0 +1,20 @@
+.completedTodo {
+  color: darkgray;
+  text-decoration: line-through;
+}
+
+.urgentTodo {
+  color: #d9d55b;
+}
+
+.cursorp {
+  cursor: pointer;
+}
+
+.deleteIcon:hover {
+  color: #bf3312;
+}
+
+.updateIcon:hover {
+  color: #5da3fa;
+}

@@ -1,0 +1,43 @@
+<ul class="list-group w-100" *ngFor="let todo of todos">
+  <li
+    class="list-group-item d-flex justify-content-between w-100 my-1"
+    [ngClass]="{ completedTodo: todo.isCompleted }"
+  >
+    <span>
+      <input
+        class="cursorp"
+        (change)="changeTodoStatus(todo)"
+        type="checkbox"
+        [checked]="todo.isCompleted"
+      />
+    </span>
+    <span class="impIcon">
+      <fa-icon
+        [icon]="faStar"
+        (click)="changeUrgent(todo)"
+        class="cursorp"
+        [ngClass]="{ urgentTodo: todo.isUrgent }"
+      ></fa-icon>
+    </span>
+    <span>
+      {{ todo.title | titlecase }}
+    </span>
+    <span>
+      {{ todo.date | date: "dd/mm/yyyy" }}
+    </span>
+    <span class="updateIcon">
+      <fa-icon
+        [icon]="faEdit"
+        (click)="sendTodo(todo)"
+        class="cursorp"
+      ></fa-icon>
+    </span>
+    <span class="deleteIcon">
+      <fa-icon
+        [icon]="faTrashAlt"
+        (click)="deleteTodo()"
+        class="cursorp"
+      ></fa-icon>
+    </span>
+  </li>
+</ul>
