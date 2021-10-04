@@ -8,8 +8,12 @@ import { TodosComponent } from './components/todos/todos.component';
 import { HeaderComponent } from './layout/header/header.component';
 
 import {FormsModule} from '@angular/forms';
+import {ReactiveFormsModule} from '@angular/forms'
+
 
 import {FontAwesomeModule} from '@fortawesome/angular-fontawesome';
+import { LoginFormComponent } from './login-form/login-form/login-form.component';
+import { TodoAppComponent } from './todo-app/todo-app/todo-app.component';
 
 
 @NgModule({
@@ -17,13 +21,16 @@ import {FontAwesomeModule} from '@fortawesome/angular-fontawesome';
     AppComponent,
     TodoFormComponent,
     TodosComponent,
-    HeaderComponent
+    HeaderComponent,
+    LoginFormComponent,
+    TodoAppComponent
   ],
   imports: [
     BrowserModule,
     AppRoutingModule,
     FormsModule,
-    FontAwesomeModule
+    FontAwesomeModule,
+    ReactiveFormsModule
   ],
   providers: [],
   bootstrap: [AppComponent]

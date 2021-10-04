@@ -1,0 +1,147 @@
+<div class="mainContainer">
+  <div class="container" [ngClass]="{ 'signup-mode': signupMode }">
+    <div class="formImg signin">
+      <div>
+        <h2>Login Here!</h2>
+        <h3>We've Missed You A Lot</h3>
+      </div>
+      <img src="./../assets/bg_image2.svg" />
+    </div>
+    <div class="formImg signup">
+      <div>
+        <h2>Join Now!</h2>
+        <h3>Explore Millions of Opportunities</h3>
+      </div>
+      <img src="./../assets/bg_image2.svg" />
+    </div>
+    <div class="form signin" [formGroup]="loginForm">
+      <h2>Login Form</h2>
+      <div>
+        <input
+          formControlName="email"
+          type="email"
+          placeholder="Email Address"
+          [ngClass]="{ 'is-invalid': loginSubmitted && l.email.errors }"
+        />
+        <div
+          *ngIf="(l.email.touched || loginSubmitted) && l.email.errors"
+          class="lEmailContainer"
+        >
+          <p *ngIf="l.email.errors.required" class="errorText">*Required</p>
+          <p *ngIf="l.email.errors.email" class="errorText">Improper Format</p>
+        </div>
+      </div>
+      <div>
+        <input
+          formControlName="password"
+          type="password"
+          placeholder="Password"
+          [ngClass]="{ 'is-invalid': loginSubmitted && l.password.errors }"
+        />
+        <div
+          *ngIf="(l.password.touched || loginSubmitted) && l.password.errors"
+        >
+          <p *ngIf="l.password.errors.required" class="errorText">*Required</p>
+          <p *ngIf="l.password.errors.minlength" class="errorText">
+            Min. 6 Characters
+          </p>
+        </div>
+      </div>
+      <button class="btn" (click)="onLoginSubmit()">Log in</button>
+      <p class="forgot">Forgot Password?</p>
+      <p class="signup">
+        Don't Have an Account? <span (click)="changeMode()">Join Here</span>
+      </p>
+      <!-- <p>{{this.loginForm.value | json}}</p> -->
+    </div>
+    <div class="form signup" [formGroup]="registerForm">
+      <h2>SignUp Form</h2>
+      <div class="errorContainer">
+        <div>
+          <input
+            formControlName="name"
+            type="text"
+            placeholder="Name"
+            [ngClass]="{ 'is-invalid': submitted && h.name.errors }"
+          />
+
+          <span *ngIf="(h.name.touched || submitted) && h.name.errors">
+            <span *ngIf="h.name.errors.required" class="errorText"
+              >*Required</span
+            >
+          </span>
+        </div>
+        <div>
+          <input
+            formControlName="username"
+            type="text"
+            placeholder="Username"
+            [ngClass]="{ 'is-invalid': submitted && h.username.errors }"
+          />
+
+          <span *ngIf="(h.username.touched || submitted) && h.username.errors">
+            <span *ngIf="h.username.errors.required" class="errorText"
+              >*Required</span
+            >
+          </span>
+        </div>
+      </div>
+      <div class="email hEmailContainer">
+        <input
+          formControlName="email"
+          type="email"
+          placeholder="Email Address"
+          [ngClass]="{ 'is-invalid': submitted && h.email.errors }"
+        />
+        <div *ngIf="(h.email.touched || submitted) && h.email.errors">
+          <p *ngIf="h.email.errors.required" class="errorText">*Required</p>
+          <p *ngIf="h.email.errors.email" class="errorText">Improper Format</p>
+        </div>
+      </div>
+      <div class="errorContainer">
+        <div>
+          <input
+            formControlName="password"
+            type="password"
+            placeholder="Password"
+            [ngClass]="{ 'is-invalid': submitted && h.password.errors }"
+          />
+          <span *ngIf="(h.password.touched || submitted) && h.password.errors">
+            <span *ngIf="h.password.errors.required" class="errorText"
+              >*Required</span
+            >
+            <span *ngIf="h.password.errors.minlength" class="errorText"
+              >Min. 6 Characters</span
+            >
+          </span>
+        </div>
+        <div>
+          <input
+            formControlName="confirmPassword"
+            type="password"
+            placeholder="Confirm Password"
+            [ngClass]="{ 'is-invalid': submitted && h.confirmPassword.errors }"
+          />
+          <span
+            *ngIf="
+              (h.confirmPassword.touched || submitted) &&
+              h.confirmPassword.errors
+            "
+          >
+            <span *ngIf="h.confirmPassword.errors.required" class="errorText"
+              >*Required</span
+            >
+            <span *ngIf="h.confirmPassword.errors.mustmatch" class="errorText"
+              >Passwords Must Match</span
+            >
+          </span>
+        </div>
+      </div>
+      <button class="btn" (click)="onSubmit()">Sign Up</button>
+      <p class="signup">
+        Already Have an Account? <span (click)="changeMode()">LogIn Here</span>
+      </p>
+      <!-- <p>{{this.registerForm.value | json}}</p> -->
+    </div>
+  </div>
+</div>
